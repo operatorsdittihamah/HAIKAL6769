@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kuis Bahasa Inggris Kelas 7 SMP</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #43cea2, #185a9d);
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+h1{
+    text-align:center;
+    color:#185a9d;
+}
+.question{
+    font-size:20px;
+    margin-top:20px;
+}
+.options label{
+    display:block;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    background:#f0f0f0;
+    cursor:pointer;
+    font-size:18px;
+}
+.options input{
+    margin-right:10px;
+}
+.options label.correct{
+    background:#c8f7c5;
+}
+.options label.wrong{
+    background:#f7c5c5;
+}
+button{
+    display:block;
+    margin:30px auto;
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#185a9d;
+    color:white;
+    cursor:pointer;
+}
+#result{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Kuis Bahasa Inggris Kelas 7 SMP Haikal Learning Centre 67<br>(Kurikulum Merdeka - HOTS)</h1>
+
+<form id="quizForm"></form>
+
+<button onclick="checkAnswers()">Lihat Nilai</button>
+<div id="result"></div>
+</div>
+
+<script>
+const questions = [
+{q:"She ___ to school every day.", o:["go","goes","going","gone"], a:1},
+{q:"They ___ football now.", o:["play","played","are playing","plays"], a:2},
+{q:"What is the opposite of 'big'?", o:["large","small","tall","wide"], a:1},
+{q:"My father is a ___ . He works in a hospital.", o:["teacher","doctor","farmer","driver"], a:1},
+{q:"Rina is ___ than Siti.", o:["tall","taller","tallest","more tall"], a:1},
+{q:"I ___ breakfast at 6 a.m.", o:["eat","eats","eating","ate"], a:0},
+{q:"This is ___ umbrella.", o:["a","an","the","-"], a:1},
+{q:"We should ___ the rules.", o:["break","follow","forget","ignore"], a:1},
+{q:"He cannot swim ___ run.", o:["and","but","or","so"], a:2},
+{q:"The cat is ___ the table.", o:["in","on","at","by"], a:1},
+
+{q:"Which one is a greeting?", o:["Goodbye","Thank you","Hello","Sorry"], a:2},
+{q:"I am tired ___ happy.", o:["and","but","so","because"], a:1},
+{q:"She has ___ apple.", o:["many","much","a few","an"], a:3},
+{q:"We ___ English on Monday.", o:["study","studies","studying","studied"], a:0},
+{q:"Choose the correct sentence.", o:[
+    "He go to school.",
+    "He goes to school.",
+    "He going to school.",
+    "He gone to school."
+], a:1},
+{q:"What time ___ you wake up?", o:["do","does","did","are"], a:0},
+{q:"This book is ___ than that one.", o:["good","better","best","more good"], a:1},
+{q:"My mother cooks ___ every day.", o:["good","well","better","best"], a:1},
+{q:"The plural of 'child' is ___", o:["childs","children","childes","childrens"], a:1},
+{q:"We must ___ our environment.", o:["damage","protect","throw","pollute"], a:1},
+
+{q:"She is afraid ___ dogs.", o:["with","of","to","for"], a:1},
+{q:"I like apples ___ oranges.", o:["but","because","and","or"], a:2},
+{q:"He ___ his homework last night.", o:["do","does","did","doing"], a:2},
+{q:"Choose the correct question sentence.", o:[
+    "Where you are going?",
+    "Where are you going?",
+    "Where you going are?",
+    "Where going you are?"
+], a:1},
+{q:"My bag is ___ the chair.", o:["under","above","between","inside"], a:0},
+{q:"What is the synonym of 'happy'?", o:["sad","angry","glad","tired"], a:2},
+{q:"She ___ milk every morning.", o:["drink","drinks","drinking","drank"], a:1},
+{q:"I have lived here ___ 2020.", o:["since","for","from","during"], a:0},
+{q:"Which one is a verb?", o:["quick","run","blue","happy"], a:1},
+{q:"We should speak ___ to teachers.", o:["rudely","politely","loudly","angrily"], a:1},
+
+{q:"The opposite of 'early' is ___", o:["soon","late","fast","quick"], a:1},
+{q:"She bought ___ book yesterday.", o:["a","an","the","-"], a:0},
+{q:"I am ___ student in my class.", o:["smart","smarter","smartest","more smart"], a:2},
+{q:"The dog ___ loudly last night.", o:["bark","barks","barked","barking"], a:2},
+{q:"He didn't ___ the answer.", o:["know","knows","knew","knowing"], a:0},
+{q:"My house is ___ the mosque and the school.", o:["between","under","behind","over"], a:0},
+{q:"We ___ wear uniforms at school.", o:["must","can","may","could"], a:0},
+{q:"She speaks English very ___", o:["good","well","better","best"], a:1}
+];
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = (i+1)+". "+q.q;
+
+    const options = document.createElement("div");
+    options.className = "options";
+
+    q.o.forEach((opt, idx) => {
+        const label = document.createElement("label");
+        label.innerHTML = `<input type="radio" name="q${i}" value="${idx}"> ${opt}`;
+        options.appendChild(label);
+    });
+
+    form.appendChild(div);
+    form.appendChild(options);
+});
+
+function checkAnswers(){
+    let score = 0;
+    questions.forEach((q, i) => {
+        const radios = document.getElementsByName("q"+i);
+        radios.forEach((radio, idx) => {
+            const label = radio.parentElement;
+            label.classList.remove("correct","wrong");
+            if(radio.checked){
+                if(idx === q.a){
+                    score++;
+                    label.classList.add("correct");
+                } else {
+                    label.classList.add("wrong");
+                }
+            }
+        });
+    });
+
+    const nilai = Math.round((score / questions.length) * 100);
+    document.getElementById("result").innerHTML =
+        `Jawaban Benar: ${score} dari ${questions.length}<br>Nilai Akhir: <b>${nilai}</b>`;
+}
+</script>
+</body>
+</html>
